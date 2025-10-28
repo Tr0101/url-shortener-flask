@@ -1,0 +1,5 @@
+body { padding-top: 56px; }
+.navbar-brand { font-weight: 700; }
+.card { border-radius: 14px; }
+.short-link-box { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+.small-muted { color: #6c757d; font-size: .9rem; }

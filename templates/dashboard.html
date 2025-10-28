@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">Dashboard 📊</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card text-bg-light">
+      <div class="card-body">
+        <div class="small-muted">Tổng số link</div>
+        <div class="display-6">{{ total_links }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-bg-light">
+      <div class="card-body">
+        <div class="small-muted">Tổng lượt click</div>
+        <div class="display-6">{{ total_clicks }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-bg-light">
+      <div class="card-body">
+        <div class="small-muted">Đang hoạt động</div>
+        <div class="display-6">{{ active_links }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Short</th>
+            <th>Gốc</th>
+            <th>Clicks</th>
+            <th>Tạo lúc</th>
+            <th>Hết hạn</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in urls %}
+          <tr>
+            <td><a href="{{ config.BASE_DOMAIN.rstrip('/') }}/{{ u.short_code }}" target="_blank">{{ u.short_code }}</a></td>
+            <td style="max-width:420px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              <a href="{{ u.original_url }}" target="_blank">{{ u.original_url }}</a>
+            </td>
+            <td>{{ u.clicks }}</td>
+            <td>{{ u.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{% if u.expires_at %}{{ u.expires_at.strftime('%Y-%m-%d') }}{% else %}-{% endif %}</td>
+            <td>
+              {% if u.is_active and not u.is_expired() %}
+                <span class="badge bg-success">Active</span>
+              {% else %}
+                <span class="badge bg-danger">Inactive</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

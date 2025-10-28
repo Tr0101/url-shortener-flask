@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-3">Rút gọn link trong 3s ⏱️</h1>
+        <form method="POST" novalidate>
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.original_url.label(class="form-label") }}
+            {{ form.original_url(class="form-control", placeholder="https://example.com/bai-viet-cuc-dai...") }}
+            {% for e in form.original_url.errors %}
+              <div class="text-danger small">{{ e }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              {{ form.custom_alias.label(class="form-label") }}
+              <div class="input-group">
+                <span class="input-group-text">{{ config.BASE_DOMAIN.rstrip('/') }}/</span>
+                {{ form.custom_alias(class="form-control", placeholder="alias-tuy-chon (để trống nếu random)") }}
+              </div>
+              <div class="form-text">Chỉ gồm chữ, số, -, _ (từ 3–30 ký tự).</div>
+              {% for e in form.custom_alias.errors %}
+                <div class="text-danger small">{{ e }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6">
+              {{ form.expires_in.label(class="form-label") }}
+              {{ form.expires_in(class="form-select") }}
+            </div>
+          </div>
+
+          <div class="mt-4">
+            {{ form.submit(class="btn btn-primary btn-lg w-100") }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
